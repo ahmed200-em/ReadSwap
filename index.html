@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Stock Management</title>
+    <link rel="stylesheet" href="style/style.css" />
+  </head>
+  <body>
+    <div id="login-section" class="auth-section">
+      <div id="login-form-container" class="form-container">
+        <h2 class="auth-title">Login</h2>
+        <form id="login-form" class="auth-form">
+          <label for="username" class="form-label">Username:</label>
+          <input type="text" id="username" class="form-input" required />
+          <label for="password" class="form-label">Password:</label>
+          <input type="password" id="password" class="form-input" />
+          <button type="submit" class="auth-button">Login</button>
+          <p id="login-error" class="message error" style="display: none">
+            Invalid credentials.
+          </p>
+        </form>
+        <div class="form-switch">
+          <p>
+            Don't have an account?
+            <a href="#" onclick="showRegisterForm()" class="form-switch-link"
+              >Create Account</a
+            >
+          </p>
+        </div>
+      </div>
+      <div id="register-form-container" class="form-container hidden">
+        <h2 class="auth-title">Create Account</h2>
+        <form id="register-form" class="auth-form">
+          <label for="reg-username" class="form-label">Username:</label>
+          <input type="text" id="reg-username" class="form-input" required />
+
+          <label for="reg-password" class="form-label">Password:</label>
+          <input
+            type="password"
+            id="reg-password"
+            class="form-input"
+            required
+          />
+
+          <label for="reg-confirm-password" class="form-label"
+            >Confirm Password:</label
+          >
+          <input
+            type="password"
+            id="reg-confirm-password"
+            class="form-input"
+            required
+          />
+
+          <button type="submit" class="auth-button">Create Account</button>
+          <p
+            id="register-error"
+            class="message error"
+            style="display: none"
+          ></p>
+          <p
+            id="register-success"
+            class="message success"
+            style="display: none"
+          ></p>
+        </form>
+        <div class="form-switch">
+          <p>
+            Already have an account?
+            <a href="#" onclick="showLoginForm()" class="form-switch-link"
+              >Login</a
+            >
+          </p>
+        </div>
+      </div>
+    </div>
+    <div
+      id="main-section"
+      class="main-section"
+      style="display: none; position: relative"
+    >
+      <div id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-title">Menu</div>
+        </div>
+        <div class="sidebar-content">
+          <div class="sidebar-section">
+            <div class="profile-info">
+              <div class="profile-avatar">👤</div>
+              <div class="profile-details">
+                <div id="profile-name" class="profile-name">User</div>
+                <div id="profile-role" class="profile-role">Member</div>
+              </div>
+            </div>
+          </div>
+          <div class="sidebar-section">
+            <div class="sidebar-section-title">Navigation</div>
+            <div class="sidebar-menu-item" onclick="showSupport()">
+              <span class="menu-icon">🛠️</span>
+              <span class="menu-text">Support</span>
+            </div>
+            <div class="sidebar-menu-item" onclick="showHelp()">
+              <span class="menu-icon">❓</span>
+              <span class="menu-text">Help</span>
+            </div>
+            <div class="sidebar-menu-item" onclick="showContact()">
+              <span class="menu-icon">📞</span>
+              <span class="menu-text">Contact Us</span>
+            </div>
+            <div class="sidebar-menu-item" onclick="showAboutUs()">
+              <span class="menu-icon">ℹ️</span>
+              <span class="menu-text">About Us</span>
+            </div>
+          </div>
+          <div
+            id="admin-menu-item"
+            class="sidebar-section"
+            style="display: none"
+          >
+            <div class="sidebar-section-title">Admin</div>
+            <div class="sidebar-menu-item" onclick="showAdminDashboard()">
+              <span class="menu-icon">⚙️</span>
+              <span class="menu-text">Admin Dashboard</span>
+            </div>
+          </div>
+        </div>
+        <div class="sidebar-footer">
+          <button class="logout-button-sidebar" onclick="logout()">
+            🚪 Logout
+          </button>
+        </div>
+      </div>
+      <h1 class="main-title">Book Stock</h1>
+      <form id="add-book-form" class="book-form">
+        <input
+          type="text"
+          id="book-title"
+          class="book-input"
+          placeholder="Book Title"
+          required
+        />
+        <input
+          type="text"
+          id="book-writer"
+          class="book-input"
+          placeholder="Book Writer/Author"
+          required
+        />
+        <input
+          type="text"
+          id="book-owner"
+          class="book-input"
+          placeholder="Owner"
+          readonly
+        />
+        <button type="submit" class="add-book-button">Add Book</button>
+        <p id="book-message" class="message" style="display: none"></p>
+      </form>
+      <h2 class="section-title">All Books</h2>
+      <ul id="book-list" class="book-list"></ul>
+      <h2 class="section-title">Swap Requests</h2>
+      <div id="swap-requests" class="swap-requests">
+        <p
+          id="no-swaps-message"
+          style="
+            text-align: center;
+            color: #888;
+            font-style: italic;
+            padding: 20px;
+          "
+        >
+          No swap requests yet. Start by offering to swap one of your books!
+        </p>
+      </div>
+    </div>
+    <div id="loading-screen" class="loading-screen">
+      <div class="loading-content">
+        <div class="loading-logo">📚</div>
+        <div class="loading-title">BookStock</div>
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Loading your library...</div>
+      </div>
+    </div>
+    <script src="javascript/script.js"></script>
+  </body>
+</html>
