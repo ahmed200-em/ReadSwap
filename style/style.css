@@ -819,6 +819,112 @@ body::before {
     box-shadow: 0 2px 8px rgba(0,0,0,0.2);
 }
 
+
+
+.book-detail-modal {
+    max-width: 680px;
+}
+
+.book-detail-layout {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 22px;
+    align-items: start;
+}
+
+.book-cover-wrap {
+    display: flex;
+    justify-content: center;
+}
+
+.book-detail-main .modal-title {
+    text-align: left;
+    margin-bottom: 6px;
+}
+
+.book-author {
+    color: #555;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.book-summary {
+    color: #444;
+    line-height: 1.55;
+    margin-bottom: 16px;
+}
+
+.book-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.book-tags span {
+    background: #f0f4ff;
+    color: #3451a4;
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.book-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.book-meta-grid div {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.book-meta-grid span {
+    display: block;
+    color: #777;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.book-meta-grid strong {
+    color: #222;
+    font-size: 14px;
+}
+
+.book-cover-placeholder {
+    width: 120px;
+    min-height: 176px;
+    border-radius: 8px;
+    background: #eef1f5;
+    border: 1px dashed #b8c0cc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #777;
+    font-weight: 700;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .book-detail-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .book-detail-main .modal-title,
+    .book-author {
+        text-align: center;
+    }
+
+    .book-meta-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 .preview-button {
     background: #007bff;
     color: white;
@@ -832,6 +938,21 @@ body::before {
 .preview-button:hover {
     background: #0056b3;
 }
+.book-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.buy-button {
+    background: #1f7a3f;
+}
+
+.buy-button:hover {
+    background: #176231;
+}
+
 
 .modal-footer {
     text-align: center;

@@ -127,6 +127,37 @@ Or, if you use **Visual Studio Code**, you can run it with the **Live Server** e
 
 ---
 
+
+---
+
+## Book Data Sources
+
+The book details popup uses this order:
+
+1. Google Books for title, author, cover, description, pages, rating, and categories.
+2. Open Library when Google Books is unavailable or over quota.
+3. Amazon Product Advertising API only for price and buy link.
+4. Local saved fallback data when online sources cannot return details.
+
+Amazon credentials are never placed in browser JavaScript. To enable Amazon price and buy-link data, run the app through the local server and set these environment variables:
+
+```powershell
+$env:AMAZON_PAAPI_ACCESS_KEY="your-access-key"
+$env:AMAZON_PAAPI_SECRET_KEY="your-secret-key"
+$env:AMAZON_PAAPI_PARTNER_TAG="your-associates-tag"
+npm start
+```
+
+Optional Amazon settings:
+
+```powershell
+$env:AMAZON_PAAPI_HOST="webservices.amazon.com"
+$env:AMAZON_PAAPI_REGION="us-east-1"
+$env:AMAZON_PAAPI_MARKETPLACE="www.amazon.com"
+```
+
+Without Amazon credentials, the app still works normally and silently skips Amazon price lookup.
+
 ## 📋 How It Works
 
 The basic workflow of the website is simple:
